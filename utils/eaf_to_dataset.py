@@ -11,7 +11,7 @@ def eaf_to_csv(path):
     tokens = eaf_file[eaf_file.tier.str.contains('word-txt-cv-Latn')].rename(columns={"text": "token"}).drop(columns=['tier'])
     morphs_u = eaf_file[(eaf_file.tier.str.contains('morph-cf-cv-Latn-RU-fonipa')) & ~(eaf_file.tier.str.contains('NEW'))].rename(columns={"text": "underlying_morph"})
     morphs_s = eaf_file[(eaf_file.tier.str.contains('morph-txt-cv-Latn-RU-fonipa')) & ~(eaf_file.tier.str.contains('NEW'))].rename(columns={"text": "surface_morph"}).drop(columns=['tier'])
-    glosses = eaf_file[(eaf_file.tier.str.contains('morph-gls-en')) & ~(eaf_file.tier.str.contains('NEW'))].rename(columns={"text": "gloss"})
+    glosses = eaf_file[(eaf_file.tier.str.contains('morph-gls-ru')) & ~(eaf_file.tier.str.contains('NEW'))].rename(columns={"text": "gloss"})
     morphs_glosses = pd.merge(morphs_u, glosses, how='left', on=['speaker', 'start', 'end', 'file'],
             validate='one_to_one').drop(columns=['tier_x', 'tier_y'])
     morphs_glosses = pd.merge(morphs_glosses, morphs_s, how='left', on=['speaker', 'start', 'end', 'file'],
