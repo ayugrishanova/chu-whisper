@@ -33,7 +33,7 @@ The corpus provides long audios with speaker interviews and ELAN files (.eaf) wi
 An item in the resulting dataset looks like this:
 
 | sentence_number | speaker | is_token_russian | sentence_transliterated | start | end | length | path_to_audio | class	|
-|---|---|---|---|---|---|---|---|
+|---|---|---|---|---|---|---|---|---|
 | sentence_1 | AnfStep | chuvash | хунама ларат пӑхса ҫапла | 1.69 | 3.216 | 1.526 | audio/201___AnfStep_AlevIv_OlgAndr_VM_Semya_ch_0.wav |	train	|
 
 The convertion of the .eaf files to the .csv dataset is done by running create_dataset.py
@@ -97,7 +97,7 @@ We used the Low-Rank Adaptation (LoRA) method for fine-tuning (this)[SpeechColle
 Элемент в полученном наборе данных выглядит следующим образом:
 
 | sentence_number | speaker | is_token_russian | sentence_transliterated | start | end | length | path_to_audio | class	|
-|---|---|---|---|---|---|---|---|
+|---|---|---|---|---|---|---|---|---|
 | sentence_1 | AnfStep | chuvash | хунама ларат пӑхса ҫапла | 1.69 | 3.216 | 1.526 | audio/201___AnfStep_AlevIv_OlgAndr_VM_Semya_ch_0.wav |	train	|
 
 Преобразование файлов .eaf в .csv-набор данных выполняется запуском create_dataset.py
