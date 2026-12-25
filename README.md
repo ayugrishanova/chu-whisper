@@ -17,9 +17,9 @@ The model is now available on [huggingface](https://huggingface.co/ayugrishanova
 
 ## About the data
 
-Maloe Karachkino dialect of Chuvash is different from standard Chuvash in various respects (see (here)[https://lingconlab.ru/chuvash/] section **Features of the Maloe Karachkino dialect**).
+Maloe Karachkino dialect of Chuvash is different from standard Chuvash in various respects (see [here](https://lingconlab.ru/chuvash/) section **Features of the Maloe Karachkino dialect**).
 
-The data for the project comes from the Spoken corpus of MALOE KARACHKINO dialect of Chuvash, available (here)[https://lingconlab.ru/chuvash/]. 
+The data for the project comes from the Spoken corpus of MALOE KARACHKINO dialect of Chuvash, available [here](https://lingconlab.ru/chuvash/). 
 
 The corpus provides long audios with speaker interviews and ELAN files (.eaf) with the layered transcription in IPA, tokenization, glossing, and translation. We converted the ELAN data into a standard ASR dataset with the following modifications:
 
@@ -32,9 +32,9 @@ The corpus provides long audios with speaker interviews and ELAN files (.eaf) wi
 
 An item in the resulting dataset looks like this:
 
-| sentence_number | speaker | is_token_russian | sentence_transliterated | start | end | length | path_to_audio |
+| sentence_number | speaker | is_token_russian | sentence_transliterated | start | end | length | path_to_audio | class	|
 |---|---|---|---|---|---|---|---|
-| sentence_1 | AnfStep | chuvash | хунама ларат пӑхса ҫапла | 1.69 | 3.216 | 1.526 | audio/201___AnfStep_AlevIv_OlgAndr_VM_Semya_ch_0.wav |
+| sentence_1 | AnfStep | chuvash | хунама ларат пӑхса ҫапла | 1.69 | 3.216 | 1.526 | audio/201___AnfStep_AlevIv_OlgAndr_VM_Semya_ch_0.wav |	train	|
 
 The convertion of the .eaf files to the .csv dataset is done by running create_dataset.py
 
@@ -45,11 +45,11 @@ How do existing ASR models for Chuvash work on this dialect?
 
 | Model | WER for standard Chuvash | WER on our data | CER for standard Chuvash | CER on our data |
 |---|---|---|---|---|
-| facebook/wav2vec2-large-xlsr | 40.01 | 96.56 |  | 44.58 |
-| facebook/wav2vec2-xls-r-300m | 61 | 98.96 |  | 44.48 |
-| facebook/wav2vec2-xls-r-1b | 29.22 | 90.78 |  | 36.66 |
-| facebook/mms-1b-all | NA | 101.76 | NA | 54.37 |
-| SpeechCollector/whisper-chuvash-small | 20.3 | 81.33 | 5.35 | 41.92 |
+| [facebook/wav2vec2-large-xlsr](https://huggingface.co/anton-l/wav2vec2-large-xlsr-53-chuvash) | 40.01 | 96.56 | NA | 44.58 |
+| [facebook/wav2vec2-xls-r-300m](https://huggingface.co/infinitejoy/wav2vec2-large-xls-r-300m-chuvash) | 60.31 | 98.96 | 15.08 | 44.48 |
+| [facebook/wav2vec2-xls-r-1b](https://huggingface.co/sammy786/wav2vec2-xlsr-chuvash) | 27.81 | 90.78 | 5.79 | 36.66 |
+| [facebook/mms-1b-all](https://huggingface.co/facebook/mms-1b-all) | NA | 101.76 | NA | 54.37 |
+| [SpeechCollector/whisper-chuvash-small](https://huggingface.co/SpeechCollector/whisper-chuvash-small) | 20.3 | 81.33 | 5.35 | 41.92 |
 
 So, the idea was to fine-tune the last model on our data
 
@@ -96,9 +96,9 @@ We used the Low-Rank Adaptation (LoRA) method for fine-tuning (this)[SpeechColle
 
 Элемент в полученном наборе данных выглядит следующим образом:
 
-| sentence_number | speaker | is_token_russian | sentence_transliterated | start | end | length | path_to_audio |
+| sentence_number | speaker | is_token_russian | sentence_transliterated | start | end | length | path_to_audio | class	|
 |---|---|---|---|---|---|---|---|
-| sentence_1 | AnfStep | chuvash | хунама ларат пӑхса ҫапла | 1.69 | 3.216 | 1.526 | audio/201___AnfStep_AlevIv_OlgAndr_VM_Semya_ch_0.wav |
+| sentence_1 | AnfStep | chuvash | хунама ларат пӑхса ҫапла | 1.69 | 3.216 | 1.526 | audio/201___AnfStep_AlevIv_OlgAndr_VM_Semya_ch_0.wav |	train	|
 
 Преобразование файлов .eaf в .csv-набор данных выполняется запуском create_dataset.py
 
@@ -108,11 +108,11 @@ We used the Low-Rank Adaptation (LoRA) method for fine-tuning (this)[SpeechColle
 
 | модель | WER для стандартного чувашского | WER на наших данных | CER для стандартного чувашского | CER на наших данных |
 |---|---|---|---|---|
-| facebook/wav2vec2-large-xlsr | 40.01 | 96.56 |  | 44.58 |
-| facebook/wav2vec2-xls-r-300m | 61 | 98.96 |  | 44.48 |
-| facebook/wav2vec2-xls-r-1b | 29.22 | 90.78 |  | 36.66 |
-| facebook/mms-1b-all | NA | 101.76 | NA | 54.37 |
-| SpeechCollector/whisper-chuvash-small | 20.3 | 81.33 | 5.35 | 41.92 |
+| [facebook/wav2vec2-large-xlsr](https://huggingface.co/anton-l/wav2vec2-large-xlsr-53-chuvash) | 40.01 | 96.56 | NA | 44.58 |
+| [facebook/wav2vec2-xls-r-300m](https://huggingface.co/infinitejoy/wav2vec2-large-xls-r-300m-chuvash) | 60.31 | 98.96 | 15.08 | 44.48 |
+| [facebook/wav2vec2-xls-r-1b](https://huggingface.co/sammy786/wav2vec2-xlsr-chuvash) | 27.81 | 90.78 | 5.79 | 36.66 |
+| [facebook/mms-1b-all](https://huggingface.co/facebook/mms-1b-all) | NA | 101.76 | NA | 54.37 |
+| [SpeechCollector/whisper-chuvash-small](https://huggingface.co/SpeechCollector/whisper-chuvash-small) | 20.3 | 81.33 | 5.35 | 41.92 |
 
 Таким образом, идея заключалась в дообучении последней модели на наших данных
 
