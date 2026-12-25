@@ -77,7 +77,10 @@ def transliterate(loc):
                 after += trans[_.lower()].upper()
         else:
             after += _
-    return after
+    if after == 'нан':
+        return str(loc.token)
+    else:
+        return after
 def is_russian_token(loc):
     if type(loc) != str:
         return 'russian'
@@ -102,8 +105,7 @@ def is_russian_token(loc):
 def sentence_group_function(loc):
     loc = list(map(lambda x: str(x),
                    loc.tolist()))
-    return ' '.join(loc).replace(' -', '').replace(' =', ' ')
-
+    return ' '.join(loc).replace('- ', '').replace(' -', '').replace(' =', ' ')
 borrowings = pd.read_csv('utils/borrowings.csv')
     
 
@@ -158,5 +160,8 @@ def make_transliterated_dataset(name):
                 count_russian = 0
     dataset['sentence_number'] = sentences
     dataset['sentence_transliterated'] = dataset.groupby(['sentence_number']).surface_morph_transliterated.transform(sentence_group_function)
+    dataset['sentence_transliterated'] = dataset.sentence_transliterated.apply(
+        lambda x: x.replace('nan', '').replace('  ', ' ').strip()
+    )
     
     dataset.to_csv(f'data/pairs/{name}/{name}_transliteration.csv', index=False)

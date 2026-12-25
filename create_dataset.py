@@ -10,7 +10,7 @@ for name in tqdm(os.listdir('data/pairs')):
     if f'{name}_item.csv' not in os.listdir(f'data/dataset/'):
         print(name)
         # eaf_to_csv(f'data/pairs/{name}/{name}.txt')
-        # make_transliterated_dataset(name)
+        make_transliterated_dataset(name)
         cut_data_into_audio(name)
 
 full_dataset = pd.DataFrame()
